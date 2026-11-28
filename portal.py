@@ -168,7 +168,7 @@ DATA_ROOT.mkdir(parents=True,exist_ok=True)
 DB=DATA_ROOT/'portal.sqlite3'; REPORTS=DATA_ROOT/'customer_reports'; REPORTS.mkdir(exist_ok=True)
 MAX_BYTES=5*1024*1024; MAX_MONTHLY=50; LOCK=Lock()
 REQUIRED=['Order ID','Order Date','Customer','Product','Quantity','Unit Price','Status','Region']
-SITE_DESCRIPTION='VELXTRIA turns messy sales CSVs into clean monthly and product reports for small service businesses. Free demo, no signup. PRO $49/30 days, Bitcoin or card.'
+SITE_DESCRIPTION='VELXTRIA turns messy sales CSVs into clean monthly and product reports for small service businesses. Free demo, no signup. PRO $49/30 days, card.'
 
 def now(): return int(time.time())
 _SCHEMA_READY=False
@@ -286,7 +286,7 @@ def escape(v): return html.escape(str(v),quote=True)
 def valid_email(v):return '@' in v and '.' in v.split('@')[-1] and len(v)<255 and '\n' not in v
 
 def shell(title,body,user=None,csrf=''):
- btc_note='Bitcoin payments are verified automatically via BTCPay' if btcpay_mainnet.checkout_enabled() else 'Bitcoin payments require manual confirmation'
+ btc_note='Secure payments through Stripe'
  nav=('<a href="/sovereign-unified-v56">✦ Unified Command</a> <a href="/sovereign-genesis-v56">✦ Project Genesis</a> <a href="/sovereign-command-v56">✦ Ask VELXTRIA</a> <a href="/sovereign-guardian-v56">✦ Guardian</a> <a href="/sovereign-connectors-v56">✦ Connectors</a> <a href="/sovereign-executive-v56">✦ Executive Council 2.0</a> <a href="/sovereign-future-v56">✦ Future Simulator</a> <a href="/sovereign-memory-v56">✦ Memory</a> <a href="/sovereign-execution-v56">✦ Execution</a> <a href="/sovereign-strategies-v56">✦ Strategies</a> <a href="/sovereign-opportunities-v56">✦ Opportunities</a> <a href="/sovereign-sync-v56">✦ Twin Sync</a> <a href="/sovereign-twin-v56">✦ Digital Twin</a> <a href="/sovereign-council-v56">✦ Sovereign Council</a> <a href="/sovereign-v56">✦ Sovereign V56</a> <a href="/omega-v55">✦ Omega V55</a> <a href="/aegis-v54">✦ Aegis V54</a> <a href="/sentinel-v53">✦ Sentinel V53</a> <a href="/titan-intelligence">✦ Titan V52</a> <a href="/ascendancy-v51">✦ Ascendancy V51</a> <a href="/singularity-v50">✦ Singularity V50</a> <a href="/nexus-reforged">Command Center</a> <a href="/infinity-engine">Intelligence</a> <a href="/autonomous-core">Experiments</a> <a href="/synapse">Synapse</a> <a href="/omniscience">Omniscience V49</a> <a href="/quantum-command">Quantum V48</a> <a href="/hyperion">Hyperion V47</a> <a href="/neural-network">Neural V45</a> <a href="/evolution-engine">Evolution V46</a> <a href="/">Reports</a> <a href="/workspace">Business</a> <a href="/genesis-prime">Apps</a> <a href="/oracle">Oracle</a> <a href="/atlas">Onboarding</a> <a href="/catalyst">Release checks</a> <a href="/outreach-studio">Outreach Studio</a> <a href="/sales-pipeline">Sales Pipeline</a> <a href="/ascension">Ascension</a> <a href="/ascension-recovery">Recovery</a> <a href="/ascension-followups">Follow-up Studio</a> <a href="/ascension-command">Revenue Command</a> <a href="/ascension-next-actions">Next Actions</a> <a href="/ascension-briefing">Executive Briefing</a> <a href="/ascension-workflows">Workflow Orchestrator</a> <a href="/account">Account</a> <form class="inline" method="post" action="/logout"><input type="hidden" name="csrf" value="'+escape(csrf)+'"><button class="link">Sign out</button></form>') if user else '<a href="/login">Sign in</a> <a href="/register">Create demo account</a>'
  return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(SITE_DESCRIPTION)}"><meta property="og:title" content="VELXTRIA — Sales reporting made simple"><meta property="og:description" content="{escape(SITE_DESCRIPTION)}"><meta property="og:type" content="website"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>{escape(title)} · VELXTRIA</title><link rel="stylesheet" href="/style.css"><script defer src="/checkout-feedback.js"></script><script defer src="/command-palette.js"></script></head><body class="{'workspace-page' if title == 'Business Workspace' else ''}" data-vx-workspace-scope="{escape(str(user['id'])) if user else 'guest'}"><a class="vx-skip" href="#vx-main">Skip to main content</a><header><div class="brand">✦ VELXTRIA <span>BUSINESS PLATFORM</span></div><nav class="velx-nav" aria-label="Main navigation"><button type="button" class="vx-command-trigger" id="vx-command-open" aria-haspopup="dialog" aria-controls="vx-command-dialog">⌕ <span>Search tools</span> <kbd>⌘ K</kbd></button><a class="velx-primary" href="/">Home</a><a class="velx-primary" href="/business-os-v59">Business OS</a><a class="velx-primary" href="/revenue-priority">Revenue Priority</a><a class="velx-primary" href="/account">Account</a><details class="velx-more"><summary>Explore platform ▾</summary><div class="velx-more-panel"><a class="velx-more-link" href="/business-os-v59">Business OS</a><a class="velx-more-link" href="/revenue-priority">Revenue Priority</a><a class="velx-more-link" href="/revenue-priority/live">Live Priorities</a><a class="velx-more-link" href="/revenue-followups">Follow-ups</a><a class="velx-more-link" href="/revenue-conversion">Conversion</a><a class="velx-more-link" href="/revenue-command">Revenue Command</a><a class="velx-more-link" href="/revenue-brief">Daily Brief</a><a class="velx-more-link" href="/revenue-goals">Goals</a><a class="velx-more-link" href="/revenue-gap">Gap Plan</a><a class="velx-more-link" href="/revenue-execution">Execution</a><a class="velx-more-link" href="/revenue-operations">Operations</a><a class="velx-more-link" href="/revenue-recovery">Recovery</a><a class="velx-more-link" href="/operations-recovery">Recovery</a><a class="velx-more-link" href="/operations-performance">Performance</a><a class="velx-more-link" href="/customer-outcomes">Outcomes</a><a class="velx-more-link" href="/revenue-sources">Sources</a><a class="velx-more-link" href="/revenue-attribution">Sources</a><a class="velx-more-link" href="/acquisition-intelligence">Acquisition</a><a class="velx-more-link" href="/marketing-budget">Budget Studio</a><a class="velx-more-link" href="/campaign-experiments">Campaign Lab</a><a class="velx-more-link" href="/experiment-decisions">Decisions</a><a class="velx-more-link" href="/campaign-optimization">Optimize</a><a class="velx-more-link" href="/optimization-impact">Impact</a><a class="velx-more-link" href="/growth-intelligence">Growth Center</a><a class="velx-more-link" href="/growth-strategy">Growth Strategy</a><a class="velx-more-link" href="/sales-execution">Sales Execution</a><a class="velx-more-link" href="/sales-pipeline">Sales Pipeline</a><a class="velx-more-link" href="/business-agents-v59">Agents</a><a class="velx-more-link" href="/sovereign-omniverse-v57">Omniverse</a><a class="velx-more-link" href="/sovereign-business-graph-v57">Business Graph</a><a class="velx-more-link" href="/sovereign-opportunities-v57">Opportunity Radar</a><a class="velx-more-link" href="/sovereign-council-v57">Council</a><a class="velx-more-link" href="/sovereign-lab-v57">Decision Lab</a><a class="velx-more-link" href="/sovereign-unified-v56">Command</a><a class="velx-more-link" href="/sovereign-workflows-v56">Workflow Studio</a><a class="velx-more-link" href="/sovereign-nexus-v56">Nexus</a><a class="velx-more-link" href="/sovereign-workflow-runs-v56">Operations</a><a class="velx-more-link" href="/">Reports</a><a class="velx-more-link" href="/sovereign-genesis-v56">Genesis</a><a class="velx-more-link" href="/sovereign-command-v56">Ask VELXTRIA</a><a class="velx-more-link" href="/sovereign-guardian-v56">Guardian</a><a class="velx-more-link" href="/sovereign-executive-v56">Intelligence</a><a class="velx-more-link" href="/sovereign-strategies-v56">Strategies</a><a class="velx-more-link" href="/sovereign-execution-v56">Execution</a>{nav}</div></details></nav></header><dialog id="vx-command-dialog" class="vx-command-dialog" aria-labelledby="vx-command-title"><div class="vx-command-head"><h2 id="vx-command-title">VELXTRIA · Command Search</h2><form method="dialog"><button type="submit" class="vx-command-close" aria-label="Close command search">✕</button></form></div><label for="vx-command-search">Find a tool or workspace</label><input id="vx-command-search" type="search" autocomplete="off" placeholder="Search revenue, agents, workflows…"><div id="vx-command-results" class="vx-command-results" aria-live="polite"></div><p class="vx-command-hint">Ctrl+K / ⌘K to open · ↑↓ to navigate · ☆ to pin a tool · Esc to close</p></dialog><main id="vx-main">{body}</main><footer>VELXTRIA private preview · {btc_note} · Never upload sensitive data</footer></body></html>"""
 
@@ -644,15 +644,13 @@ def landing_buy_html(user,csrf):
  """
  if user:
   forms=''
-  if btcpay_mainnet.checkout_enabled():
-   forms+='<form method="post" action="/btcpay/mainnet/checkout"><input type="hidden" name="csrf" value="'+escape(csrf)+'"><button class="v8-primary" type="submit">Get PRO — $49 with Bitcoin</button></form>'
   if stripe_checkout.checkout_enabled():
    forms+='<form method="post" action="/stripe/checkout"><input type="hidden" name="csrf" value="'+escape(csrf)+'"><button class="v8-primary" type="submit">Get PRO — $49 with card</button></form>'
   if forms:
-   return forms+'<p class="v8-buy-note">Secure checkout — card or Bitcoin — and PRO activates automatically once the payment settles. Nothing is charged until you pay.</p>'
+   return forms+'<p class="v8-buy-note">Secure checkout — card — and PRO activates automatically once the payment settles. Nothing is charged until you pay.</p>'
   return '<button class="v8-primary" type="button" disabled>Get PRO — $49</button><p class="v8-buy-note">Checkout is coming soon. Create a demo account to try the free reports meanwhile.</p>'
  nxt=urllib.parse.quote('/account#billing',safe='')
- return '<a class="v8-primary" href="/login?next='+nxt+'">Get PRO — $49</a><p class="v8-buy-note">Sign in, then open your account billing section to start secure checkout — card or Bitcoin. New here? <a href="/register?next='+nxt+'">Create a free account</a> first. PRO activates only after verified payment.</p>'
+ return '<a class="v8-primary" href="/login?next='+nxt+'">Get PRO — $49</a><p class="v8-buy-note">Sign in, then open your account billing section to start secure checkout — card. New here? <a href="/register?next='+nxt+'">Create a free account</a> first. PRO activates only after verified payment.</p>'
 
 def pro_upgrade_html(user,csrf,pending_mainnet=None,pending_stripe=None):
  """PRO upsell block, shared by the dashboard and the paywall page.
@@ -664,21 +662,16 @@ def pro_upgrade_html(user,csrf,pending_mainnet=None,pending_stripe=None):
  from what a paying customer sees.
  """
  panels=''
- if pending_mainnet:
-  panels+='<section class="panel"><h2>Bitcoin payment pending</h2><p>Your $49 PRO payment is waiting for Bitcoin payment. Complete it at the BTCPay checkout, then use Check payment status — PRO activates automatically once the payment settles.</p><p><a href="'+escape(pending_mainnet['checkout_url'])+'">Continue to BTCPay checkout</a></p><form method="post" action="/btcpay/mainnet/check-status"><input type="hidden" name="csrf" value="'+escape(csrf)+'"><button>Check payment status</button></form></section>'
  if pending_stripe:
   panels+='<section class="panel"><h2>Card payment pending</h2><p>Your $49 PRO payment is waiting for card payment. Complete it at the Stripe checkout, then use Check payment status — PRO activates automatically once the payment settles.</p><p><a href="'+escape(pending_stripe['checkout_url'])+'">Continue to Stripe checkout</a></p><form method="post" action="/stripe/check-status"><input type="hidden" name="csrf" value="'+escape(csrf)+'"><button>Check payment status</button></form></section>'
  if panels:
   return panels
- if btcpay_mainnet.checkout_enabled() or stripe_checkout.checkout_enabled():
+ if stripe_checkout.checkout_enabled():
   forms=''
-  if btcpay_mainnet.checkout_enabled():
-   forms+='<form method="post" action="/btcpay/mainnet/checkout"><input type="hidden" name="csrf" value="'+escape(csrf)+'"><button>Pay $49 with Bitcoin</button></form>'
   if stripe_checkout.checkout_enabled():
    forms+='<form method="post" action="/stripe/checkout"><input type="hidden" name="csrf" value="'+escape(csrf)+'"><button>Pay $49 with card</button></form>'
-  return '<section class="panel"><h2>VELXTRIA PRO · $49 / 30 days</h2><p>50 reports per billing cycle. Pay with Bitcoin or card — PRO activates automatically once the payment settles. Nothing is charged until you pay.</p>'+forms+'</section>'
- btc_address=os.getenv('VELXTRIA_BITCOIN_ADDRESS','bc1qxdjxk3kzke0shnlqupkndyel7mf9v6fahfkgx4').strip()
- return '<section class="panel"><h2>VELXTRIA PRO · $49 / 30 days</h2><p>Direct Bitcoin payment is available by manual arrangement only. Contact the VELXTRIA operator to confirm the exact BTC amount and payment reference <strong>before sending</strong>. No automatic invoice, exchange-rate quote, payment verification, or access activation is enabled.</p><p>Bitcoin network (BTC) receiving address:</p><p><code style="overflow-wrap:anywhere;word-break:break-all">'+escape(btc_address)+'</code></p><p><strong>Do not send BTC until you receive a confirmed amount and instructions.</strong> Payments to the wrong network or address may be irreversible.</p></section>'
+  return '<section class="panel"><h2>VELXTRIA PRO · $49 / 30 days</h2><p>50 reports per billing cycle. Pay securely by card — PRO activates automatically once the payment settles. Nothing is charged until you pay.</p>'+forms+'</section>'
+ return '<section class="panel"><h2>VELXTRIA PRO · $49 / 30 days</h2><p>Checkout is temporarily unavailable. Please try again later.</p></section>'
 
 RENEWAL_WINDOW_DAYS=14
 
@@ -715,23 +708,14 @@ def renewal_html(user,csrf,ent,pending_mainnet=None,pending_stripe=None):
  head=('<section class="panel"><h2>Renew PRO</h2><p>Your PRO ends '+when+' ('+end
        +'). Renew now for another 30 days — the new period starts when the '
        'current one ends, so you lose no days.</p>')
- if not btcpay_mainnet.checkout_enabled() and not stripe_checkout.checkout_enabled():
+ if not stripe_checkout.checkout_enabled():
   return head+'<p>Checkout is coming soon.</p></section>'
- if pending_mainnet:
-  link=pending_mainnet.get('checkout_url','')
-  return (head+'<p>Your renewal payment is waiting — '
-          +('<a href="'+escape(link)+'">complete it at BTCPay</a>' if link else 'complete it at BTCPay')
-          +'. PRO extends automatically once it settles.</p></section>')
  if pending_stripe:
   link=pending_stripe.get('checkout_url','')
   return (head+'<p>Your renewal payment is waiting — '
           +('<a href="'+escape(link)+'">complete it at Stripe</a>' if link else 'complete it at Stripe')
           +'. PRO extends automatically once it settles.</p></section>')
  forms=''
- if btcpay_mainnet.checkout_enabled():
-  forms+=('<form method="post" action="/btcpay/mainnet/checkout">'
-          '<input type="hidden" name="csrf" value="'+escape(csrf)+'">'
-          '<button>Renew PRO — $49 with Bitcoin</button></form>')
  if stripe_checkout.checkout_enabled():
   forms+=('<form method="post" action="/stripe/checkout">'
           '<input type="hidden" name="csrf" value="'+escape(csrf)+'">'
@@ -744,13 +728,13 @@ def paywall_html(user,csrf,used,pending_mainnet=None,pending_stripe=None):
  """
  return ('<section class="panel"><h2>You have used your free report</h2>'
   '<p>You have generated '+str(used)+' free report'+('' if used==1 else 's')+' \u2014 the lifetime free allowance. '
-  'Go PRO to keep going: 50 reports per billing cycle for $49 / 30 days, paid with Bitcoin or card. '
+  'Go PRO to keep going: 50 reports per billing cycle for $49 / 30 days, paid with card. '
   'PRO activates automatically once the payment settles.</p></section>'
   +pro_upgrade_html(user,csrf,pending_mainnet,pending_stripe)
   +'<p><a href="/">Back to dashboard</a></p>')
 
 def landing_pricing_html(user,csrf):
- return '''<section id="v8-pricing" class="v8-pricing"><div class="v8-sectiontop"><span>02 / PRICING</span><span>SIMPLE, NO SURPRISES.</span></div><h2>START FREE.<br><em>GO PRO WHEN IT PAYS.</em></h2><div class="v8-plans"><article class="v8-plan"><h3>FREE</h3><p class="v8-price">$0</p><ul><li>1 free report</li><li>Upload a sales CSV, get cleaned data and summaries</li><li>No card, no purchase required</li></ul><a class="v8-ghost" href="/register">Create demo account ↗</a></article><article class="v8-plan v8-plan-pro"><h3>PRO</h3><p class="v8-price">$49 <span>/ 30 days</span></p><ul><li>50 reports per billing cycle</li><li>Repeat sales-data checks and export cleaned reports</li><li>Use your sales ledger to review revenue and identify quiet customers</li><li>Pay with Bitcoin or card — verified automatically</li><li>PRO activates once the payment settles</li></ul>'''+landing_buy_html(user,csrf)+'''</article></div><p class="v8-pricing-note">Prices in USD. Pay with Bitcoin or card.</p></section>'''
+ return '''<section id="v8-pricing" class="v8-pricing"><div class="v8-sectiontop"><span>02 / PRICING</span><span>SIMPLE, NO SURPRISES.</span></div><h2>START FREE.<br><em>GO PRO WHEN IT PAYS.</em></h2><div class="v8-plans"><article class="v8-plan"><h3>FREE</h3><p class="v8-price">$0</p><ul><li>1 free report</li><li>Upload a sales CSV, get cleaned data and summaries</li><li>No card, no purchase required</li></ul><a class="v8-ghost" href="/register">Create demo account ↗</a></article><article class="v8-plan v8-plan-pro"><h3>PRO</h3><p class="v8-price">$49 <span>/ 30 days</span></p><ul><li>50 reports per billing cycle</li><li>Repeat sales-data checks and export cleaned reports</li><li>Use your sales ledger to review revenue and identify quiet customers</li><li>Pay securely by card — verified automatically</li><li>PRO activates once the payment settles</li></ul>'''+landing_buy_html(user,csrf)+'''</article></div><p class="v8-pricing-note">Prices in USD. Pay securely by card.</p></section>'''
 
 def landing_demo_html():
  """No-signup instant demo: upload a CSV on the landing page and see the
@@ -848,7 +832,7 @@ def demo_result_html(result,token,share_token=None,user=None,csrf='',is_sample=F
   +card_html
   +share
   +email_form
-  +'<div class="v8-demo-upgrade"><h3>Turn this diagnosis into a repeatable business workflow</h3><p>Use VELXTRIA to spot inconsistent dates, duplicate order IDs, and mismatched quantities in future uploads. Review paid sales and product performance, then use your ledger to identify customers worth following up with. Results depend on your data; sample findings are not guaranteed savings.</p><p><strong>PRO: $49 for 30 days · 50 reports · Bitcoin or card.</strong> Payment is optional. Access activates only after verified settlement.</p><p><a class="v8-primary" href="'+escape(upgrade_href)+'">See PRO checkout — $49</a></p></div></section></div>')
+  +'<div class="v8-demo-upgrade"><h3>Turn this diagnosis into a repeatable business workflow</h3><p>Use VELXTRIA to spot inconsistent dates, duplicate order IDs, and mismatched quantities in future uploads. Review paid sales and product performance, then use your ledger to identify customers worth following up with. Results depend on your data; sample findings are not guaranteed savings.</p><p><strong>PRO: $49 for 30 days · 50 reports · card.</strong> Payment is optional. Access activates only after verified settlement.</p><p><a class="v8-primary" href="'+escape(upgrade_href)+'">See PRO checkout — $49</a></p></div></section></div>')
 
 def ledger_panel_html(user, csrf):
  """The Sales Ledger panel on the dashboard: log one sale at a time and
@@ -1707,7 +1691,7 @@ class Handler(BaseHTTPRequestHandler):
    })();"""
    return self.respond(200,js,'application/javascript; charset=utf-8')
   if p=='/checkout-feedback.js':
-   js="""document.addEventListener('submit',function(e){var f=e.target;if(!f || !f.action)return;var isBtc=f.action.includes('/btcpay/mainnet/checkout');var isCard=f.action.includes('/stripe/checkout');if(!isBtc && !isCard)return;var b=f.querySelector('button[type="submit"],button:not([type])');if(!b)return;if(b.disabled){e.preventDefault();return;}b.disabled=true;b.textContent=isCard?'Preparing secure card checkout…':'Preparing secure Bitcoin checkout…';b.setAttribute('aria-busy','true');var note=document.createElement('span');note.setAttribute('role','status');note.textContent=' Creating your checkout; please wait.';f.appendChild(note);setTimeout(function(){note.textContent=isCard?' Still creating your checkout — this is taking longer than usual. Please keep waiting, or reload this page in a moment and look for the "Card payment pending" link to continue to checkout.':' Still creating your invoice — this is taking longer than usual. Please keep waiting, or reload this page in a moment and look for the "Bitcoin payment pending" link to continue to checkout.';},20000);});"""
+   js="""document.addEventListener('submit',function(e){var f=e.target;if(!f || !f.action)return;var isBtc=f.action.includes('/btcpay/mainnet/checkout');var isCard=f.action.includes('/stripe/checkout');if(!isBtc && !isCard)return;var b=f.querySelector('button[type="submit"],button:not([type])');if(!b)return;if(b.disabled){e.preventDefault();return;}b.disabled=true;b.textContent=isCard?'Preparing secure card checkout…':'Preparing secure checkout…';b.setAttribute('aria-busy','true');var note=document.createElement('span');note.setAttribute('role','status');note.textContent=' Creating your checkout; please wait.';f.appendChild(note);setTimeout(function(){note.textContent=isCard?' Still creating your checkout — this is taking longer than usual. Please keep waiting, or reload this page in a moment and look for the "Card payment pending" link to continue to checkout.':' Still creating your invoice — this is taking longer than usual. Please keep waiting, or reload this page in a moment and look for the "Bitcoin payment pending" link to continue to checkout.';},20000);});"""
    return self.respond(200,js,'application/javascript',headers=[('Cache-Control','public, max-age=3600')])
   if p=='/style.css':return self.respond(200,(LANDING_CSS+WORKSPACE_CSS+V51_CSS+sovereign_v56.CSS+omega_intelligence_v55.CSS+aegis_v54.CSS+sentinel_v53.CSS+titan_intelligence_v52.CSS+ascendancy_v51.CSS+singularity_v6.CSS+omni_v7.CSS+sovereign_v8.CSS+constellation_v9.CSS+trinity_v10.CSS+omnipotence_v12.CSS+singularity_x_v13.CSS+prometheus_v14.CSS+omega_v15.CSS+evolution_v16.CSS+phoenix_v17.CSS+infinity_v18.CSS+ascension_v28.CSS+integration_v29.CSS+atlas_v38.CSS+nexus_reforged_v41.CSS).encode('utf-8')+b'\n'+(ROOT/'site-studio.css').read_bytes()+b'\n'+(ROOT/'style.css').read_bytes(),'text/css; charset=utf-8',headers=[('Cache-Control','public, max-age=3600, must-revalidate')])
   if p in ('/site-studio.css','/site-preview.css') and os.getenv('VELXTRIA_LOCAL_STUDIO','0')=='1' and not persistent.REMOTE:
@@ -1776,7 +1760,7 @@ class Handler(BaseHTTPRequestHandler):
     +'<a class="v8-primary" href="/#try">Try it with your own CSV — no account</a>'
     +'<form method="post" action="/demo/email"><input type="hidden" name="share_token" value="'+escape(share_token)+'"><label>Email me this report<input name="email" type="email" required placeholder="you@yourbusiness.com"></label><button class="v8-primary" type="submit">Email me this report</button></form>'
     +'<p class="v8-demo-note">We send only this report, with a link to create your free account. No account needed to receive it.</p>'
-    +'<p class="v8-demo-note">VELXTRIA turns messy sales CSVs into clean monthly and product reports. Free demo, no signup. PRO $49/30 days, Bitcoin or card.</p></section></div>')
+    +'<p class="v8-demo-note">VELXTRIA turns messy sales CSVs into clean monthly and product reports. Free demo, no signup. PRO $49/30 days, card.</p></section></div>')
    return self.respond(200,shell('Shared demo report',body))
   if p=='/' and not user:
    with db() as c:
@@ -3586,31 +3570,18 @@ class Handler(BaseHTTPRequestHandler):
      confirm='<section class="panel"><h2>Payment received — PRO is active</h2><p>Your $49 payment settled and PRO is active through '+escape(datefmt(ent['end']))+'. You have 50 reports per billing cycle.</p></section>'
     else:
      confirm='<section class="panel"><h2>Thanks — your payment is being confirmed</h2><p>Your payment is being confirmed. PRO activates automatically once it settles — usually within a few minutes. Use Check payment status below to refresh.</p></section>'
-   billing='<section class="panel" id="billing"><h2>Billing</h2><p>PRO: '+('Active through '+escape(datefmt(ent['end'])) if ent['plan']=='pro' else 'Not currently active')+'. Payments are Bitcoin or card, verified automatically; a browser redirect alone never activates PRO.</p>'
+   billing='<section class="panel" id="billing"><h2>Billing</h2><p>PRO: '+('Active through '+escape(datefmt(ent['end'])) if ent['plan']=='pro' else 'Not currently active')+'. Card payments are verified automatically; a browser redirect alone never activates PRO.</p>'
    pending_acct=next(({'order_id':o[0],'checkout_url':o[2]} for o in mainnet_orders if o[1]=='pending'),None)
    pending_stripe_acct=next(({'order_id':o[0],'checkout_url':o[2]} for o in stripe_orders if o[1]=='pending'),None)
    billing+=renewal_html(user,csrf,ent,pending_acct,pending_stripe_acct)
-   if btcpay_mainnet.checkout_enabled() and ent['plan']!='pro':
-    billing+='<form method="post" action="/btcpay/mainnet/checkout"><input type="hidden" name="csrf" value="'+escape(csrf)+'"><button>Pay $49 with Bitcoin — PRO · 30 days · 50 reports</button></form>'
    if stripe_checkout.checkout_enabled() and ent['plan']!='pro':
     billing+='<form method="post" action="/stripe/checkout"><input type="hidden" name="csrf" value="'+escape(csrf)+'"><button>Pay $49 with card — PRO · 30 days · 50 reports</button></form>'
-   if any(o[1]=='pending' for o in mainnet_orders):
-    billing+='<form method="post" action="/btcpay/mainnet/check-status"><input type="hidden" name="csrf" value="'+escape(csrf)+'"><button>Check payment status</button></form>'
    if any(o[1]=='pending' for o in stripe_orders):
     billing+='<form method="post" action="/stripe/check-status"><input type="hidden" name="csrf" value="'+escape(csrf)+'"><button>Check card payment status</button></form>'
-   billing+='<div class="scroll"><table><thead><tr><th>Order</th><th>Created (UTC)</th><th>Status</th><th>Settled (UTC)</th><th>Checkout</th></tr></thead><tbody>'
-   for oid,status,checkout_url,created,settled in mainnet_orders:
-    link='<a href="'+escape(checkout_url)+'">Pay</a>' if status=='pending' and checkout_url else '—'
-    billing+='<tr><td>'+escape(oid)+'</td><td>'+escape(datefmt(created))+'</td><td>'+escape(status)+'</td><td>'+escape(datefmt(settled))+'</td><td>'+link+'</td></tr>'
-   billing+='</tbody></table></div></section>'
    billing+='<section class="panel"><h2>Card billing</h2><p>Card payments through Stripe; PRO activates automatically once the payment settles.</p><div class="scroll"><table><thead><tr><th>Order</th><th>Created (UTC)</th><th>Status</th><th>Settled (UTC)</th><th>Checkout</th></tr></thead><tbody>'
    for oid,status,checkout_url,created,settled in stripe_orders:
     link='<a href="'+escape(checkout_url)+'">Pay</a>' if status=='pending' and checkout_url else '—'
     billing+='<tr><td>'+escape(oid)+'</td><td>'+escape(datefmt(created))+'</td><td>'+escape(status)+'</td><td>'+escape(datefmt(settled))+'</td><td>'+link+'</td></tr>'
-   billing+='</tbody></table></div></section>'
-   billing+='<section class="panel"><h2>Legacy testnet billing history</h2><p>Test payments only; no real funds. Payments are manual; no automatic charges.</p><div class="scroll"><table><thead><tr><th>Order</th><th>Created (UTC)</th><th>Status</th><th>Settled (UTC)</th></tr></thead><tbody>'
-   for oid,status,created,settled in orders:
-    billing+='<tr><td>'+escape(oid)+'</td><td>'+escape(datefmt(created))+'</td><td>'+escape(status)+'</td><td>'+escape(datefmt(settled))+'</td></tr>'
    billing+='</tbody></table></div></section>'
    return self.respond(200,shell('Account',confirm+body+billing,user,csrf))
   if p=='/report':
@@ -3636,7 +3607,7 @@ class Handler(BaseHTTPRequestHandler):
     if pending_mainnet or pending_stripe:
      upgrade_html=pro_upgrade_html(user,csrf,pending_mainnet,pending_stripe)
     else:
-     upgrade_html=('<section class="panel"><h2>Free report %d of 1 used</h2><p>You have %d free report%s left. PRO gives you 50 reports per billing cycle for $49, paid with Bitcoin or card — and it activates the moment the payment settles.</p></section>'%(count,remaining,'' if remaining==1 else 's'))+pro_upgrade_html(user,csrf,pending_mainnet,pending_stripe)
+     upgrade_html=('<section class="panel"><h2>Free report %d of 1 used</h2><p>You have %d free report%s left. PRO gives you 50 reports per billing cycle for $49, paid with card — and it activates the moment the payment settles.</p></section>'%(count,remaining,'' if remaining==1 else 's'))+pro_upgrade_html(user,csrf,pending_mainnet,pending_stripe)
    return self.respond(200,shell('Report',report_view_html(row[:6],monthly_rows,product_rows,stats,rejected_rows,cleaned_rows,upgrade_html=upgrade_html),user,csrf),headers=[('Cache-Control','no-store')])
   if p=='/download':
    ident=urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get('id',[''])[0]
